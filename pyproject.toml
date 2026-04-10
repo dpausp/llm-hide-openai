@@ -1,0 +1,6 @@
+[project]
+name = "llm-hide-openai"
+version = "0.1"
+
+[project.entry-points.llm]
+hide_openai = "llm_hide_openai"
