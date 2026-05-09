@@ -22,6 +22,7 @@ def register_models(register, model_aliases):
             llm.set_default_model(remaining[0])
         else:
             click.echo(
-                "llm-hide-openai: Warnung – keine Modelle übrig, Default bleibt unverändert.",
+                "llm-hide-openai: Warnung - keine Modelle übrig,"
+                " Default bleibt unverändert.",
                 err=True,
             )
