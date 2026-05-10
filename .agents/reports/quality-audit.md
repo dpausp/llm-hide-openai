@@ -380,3 +380,45 @@ Total: +12/-1 across 2 files. Change volume proportional to audit findings.
 **45/100 — Grade: F**
 
 Plugin logic is clean and minimal, but zero tests, no documentation, and no quality gates make it unverifiable. The only proof of correctness is reading 28 lines of source code.
+
+## Tidy Session — 2026-05-10
+
+### Mock Hardening
+- Bare mocks before: 0 → after: 0
+- Migrated to typed: 0
+- Untouchable: 0
+
+No tests exist — no mock hardening possible.
+
+### Suppression Cleanup
+- Linter suppressions removed: 0
+- Type-check suppressions removed: 0
+- Test skips removed: 0
+- Restored (still needed): 0
+
+No noqa, type:ignore, or skip/xfail markers exist in the codebase.
+
+### Other Mechanical Improvements
+- `OPENAI_PREFIXES` type annotation added: `tuple[str, ...]` (llm_hide_openai.py:5)
+
+### Safety Finding — NAV-C10 Register Rename UNSAFE
+The quality audit recommended renaming `register` to `_register` to satisfy ARG001.
+Investigation during tidy revealed this is **UNSAFE**: pluggy (the hook dispatch library used by llm) matches hook implementation parameters by keyword name against the hook specification. Renaming to `_register` breaks the kwarg binding, causing `TypeError` at runtime. This is a runtime-breaking change that would not be caught by any current test (since no tests exist). **Recommendation**: Add `# noqa: ARG001` comment to document the intentional unused parameter, or accept the ruff extreme warning.
+
+### Post-Tidy Gates
+| Tool | Before Tidy | After Tidy |
+|------|-------------|------------|
+| ruff check | 0 issues | 0 issues |
+| ruff extreme | 10 issues | 10 issues |
+| ty check | 3 errors | 3 errors |
+
+### Skipped (Not Mechanical)
+- Function parameter type annotations (ANN001, ANN201, ANN202) — requires Protocol-based approach for llm types (design decision)
+- Module docstring (D100) — content requires design decision
+- Function docstrings (D103) — content requires design decision
+- Copyright notice (CPY001) — requires license choice (legal decision)
+- Private member access SLF001 (_Shared) — intentional, no change needed
+- Unused register parameter (ARG001) — UNSAFE to rename (pluggy kwarg dispatch), needs inline noqa or acceptance
+- Test infrastructure (NAV-C01–C04) — design decision
+- Task runner (NAV-C11) — infrastructure decision
+- Documentation (NAV-C15–C18) — content creation, not mechanical

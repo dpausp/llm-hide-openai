@@ -2,7 +2,7 @@ import click
 import llm
 import llm.default_plugins.openai_models
 
-OPENAI_PREFIXES = ("gpt-", "o1", "o3", "o4", "chatgpt")
+OPENAI_PREFIXES: tuple[str, ...] = ("gpt-", "o1", "o3", "o4", "chatgpt")
 
 
 def _is_openai(mwa):
