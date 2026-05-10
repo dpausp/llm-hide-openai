@@ -1,3 +1,5 @@
+"""Hide OpenAI models from `llm models` output and handle default model fallback."""
+
 import click
 import llm
 import llm.default_plugins.openai_models
@@ -6,11 +8,20 @@ OPENAI_PREFIXES: tuple[str, ...] = ("gpt-", "o1", "o3", "o4", "chatgpt")
 
 
 def _is_openai(mwa):
-    return isinstance(mwa.model, llm.default_plugins.openai_models._Shared)
+    # Intentional: no public API to detect OpenAI models in llm plugins
+    return isinstance(
+        mwa.model, llm.default_plugins.openai_models._Shared,  # noqa: SLF001
+    )
 
 
 @llm.hookimpl(trylast=True)
-def register_models(register, model_aliases):
+def register_models(register, model_aliases):  # noqa: ARG001
+    """Remove OpenAI models from the registry and handle default model fallback.
+
+    Removes all OpenAI models from model_aliases. If the current default
+    model was OpenAI, falls back to the first remaining model. Emits a
+    warning to stderr if no models remain after removal.
+    """
     to_remove = [mwa for mwa in model_aliases if _is_openai(mwa)]
     for mwa in to_remove:
         model_aliases.remove(mwa)
