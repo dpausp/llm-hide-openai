@@ -33,7 +33,7 @@ def register_models(register, model_aliases):  # noqa: ARG001
             llm.set_default_model(remaining[0])
         else:
             click.echo(
-                "llm-hide-openai: Warnung - keine Modelle übrig,"
-                " Default bleibt unverändert.",
+                "llm-hide-openai: warning - no models remaining,"
+                " leaving default unchanged.",
                 err=True,
             )
