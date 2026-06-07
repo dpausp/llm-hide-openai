@@ -29,6 +29,6 @@ line-length = 100
 target-version = "py314"
 
 [tool.pytest.ini_options]
-addopts = ["--cov=llm_hide_openai", "--cov-report=term-missing", "--durations=0"]
+addopts = ["--cov=llm_hide_openai", "--cov-report=term-missing", "--cov-branch", "--durations=0"]
 testpaths = ["tests"]
 pythonpath = ["."]
